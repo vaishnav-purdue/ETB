@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
@@ -18,7 +18,7 @@ interface Product {
   createdAt: string;
 }
 
-export default function ProductDetail() {
+function ProductDetailContent() {
   const searchParams = useSearchParams();
   const productId = searchParams.get("id");
   
@@ -284,5 +284,17 @@ export default function ProductDetail() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ProductDetail() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-2xl text-gray-500">Loading product...</div>
+      </div>
+    }>
+      <ProductDetailContent />
+    </Suspense>
   );
 }
